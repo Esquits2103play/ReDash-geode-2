@@ -1,4 +1,6 @@
 # Overcharged Main Menu Changelog
+## v1.2.4
+- Move things to Codeberg so the "Latest Gauntlet" information is more accurate.
 ## v1.2.3
 - Removed Herobrine's attempts to "Reforge-ify" the main menu with a burning dumpster fire's worth of poorly written C++
 ## v1.2.2
