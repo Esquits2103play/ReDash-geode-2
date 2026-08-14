@@ -37,7 +37,7 @@ class $modify(CCKeyboardDispatcher) {
 #include <Geode/modify/GauntletSelectLayer.hpp>
 class $modify(GauntletSelectLayer) {
 	void onBack(cocos2d::CCObject* sender) {
-		if (!Variables::isFromRedash) return GauntletSelectLayer::onBack(sender);
+		if (!Variables::isFromRedash && !CCScene::get()->getUserFlag("from-redash"_spr)) return GauntletSelectLayer::onBack(sender);
 		CCDirector::sharedDirector()->popSceneWithTransition(.5, kPopTransitionFade);
 		if (geode::utils::string::toLower(static_cast<std::string>(FMODAudioEngine::get()->getActiveMusic(0))) != geode::utils::string::toLower(static_cast<std::string>(GameManager::get()->getMenuMusicFile()))) GameManager::get()->fadeInMenuMusic();
 		Variables::isFromRedash = false;
@@ -47,7 +47,7 @@ class $modify(GauntletSelectLayer) {
 #include <Geode/modify/SecretRewardsLayer.hpp>
 class $modify(SecretRewardsLayer) {
 	void onBack(cocos2d::CCObject* sender) {
-		if (!Variables::isFromRedash || m_secondaryLayer) return SecretRewardsLayer::onBack(sender);
+		if ((!Variables::isFromRedash && !CCScene::get()->getUserFlag("from-redash"_spr)) || m_secondaryLayer) return SecretRewardsLayer::onBack(sender);
 		CCDirector::sharedDirector()->popSceneWithTransition(.5, kPopTransitionFade);
 		if (geode::utils::string::toLower(static_cast<std::string>(FMODAudioEngine::get()->getActiveMusic(0))) != geode::utils::string::toLower(static_cast<std::string>(GameManager::get()->getMenuMusicFile()))) GameManager::get()->fadeInMenuMusic();
 		Variables::isFromRedash = false;
@@ -57,7 +57,7 @@ class $modify(SecretRewardsLayer) {
 #include <Geode/modify/SecretLayer2.hpp>
 class $modify(SecretLayer2) {
 	void onBack(cocos2d::CCObject* sender) {
-		if (!Variables::isFromRedash) return SecretLayer2::onBack(sender);
+		if (!Variables::isFromRedash && !CCScene::get()->getUserFlag("from-redash"_spr)) return SecretLayer2::onBack(sender);
 		CCDirector::sharedDirector()->popSceneWithTransition(.5, kPopTransitionFade);
 		if (geode::utils::string::toLower(static_cast<std::string>(FMODAudioEngine::get()->getActiveMusic(0))) != geode::utils::string::toLower(static_cast<std::string>(GameManager::get()->getMenuMusicFile()))) GameManager::get()->fadeInMenuMusic();
 		Variables::isFromRedash = false;
