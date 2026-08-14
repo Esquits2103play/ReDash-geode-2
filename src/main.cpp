@@ -220,6 +220,11 @@ class $modify(CrazyLayer, MenuLayer) {
 		m_fields->m_timeliesMenu->setVisible(toggle);
 	}
 
+	void onFakeGauntlets(CCObject* sender) {
+		if (sender && (sender->getTag() == 20260814 || typeinfo_cast<CCNode*>(sender) && typeinfo_cast<CCNode*>(sender)->getUserFlag("please-set-from-redash"_spr))) Variables::isFromRedash = true;
+		CCDirector::get()->pushScene(CCTransitionFade::create(.5, GauntletSelectLayer::scene(false)));
+	}
+
 	bool init() {
 		if (!MenuLayer::init()) return false;
 
@@ -428,7 +433,7 @@ class $modify(CrazyLayer, MenuLayer) {
 			{"saved-button", RDButtonData("RD_savedLabel.png"_spr, {"You have", fmt::format("{} Saved", abbreviateNumber(glm->getSavedLevels(false, 0)->count())), "Levels"}, "RD_saved.png"_spr, 0.95f, menu_selector(CreatorLayer::onSavedLevels))},
 			{"paths-button", RDButtonData("RD_pathsLabel.png"_spr, {getPathString(activePath - 29), fmt::format("{}/1000", pathProgress)}, "RD_paths.png"_spr, 0.8f, menu_selector(CreatorLayer::onPaths))},
 			{"leaderboards-button", RDButtonData("RD_leaderboardsLabel.png"_spr, {"Global", fmt::format("#{}", Variables::GlobalRank)}, "RD_leaderboards.png"_spr, 0.85f, menu_selector(CreatorLayer::onLeaderboards))},
-			{"gauntlets-button", RDButtonData("RD_gauntletsLabel.png"_spr, {Variables::LatestGauntlet, "Gauntlet", "Added"}, "RD_gauntlets.png"_spr, 1.f, menu_selector(CreatorLayer::onGauntlets))},
+			{"gauntlets-button", RDButtonData("RD_gauntletsLabel.png"_spr, {Variables::LatestGauntlet, "Gauntlet", "Added"}, "RD_gauntlets.png"_spr, 1.f, menu_selector(CrazyLayer::onFakeGauntlets))},
 			{"featured-button", RDButtonData("RD_featuredLabel.png"_spr, {"Play new", "Featured", "levels"}, "RD_featured.png"_spr, 0.95f, menu_selector(CreatorLayer::onFeaturedLevels))},
 			{"lists-button", RDButtonData("RD_listsLabel.png"_spr, {"Play rated", "Lists"}, "RD_lists.png"_spr, 1.f, menu_selector(CreatorLayer::onTopLists))},
 			{"search-button", RDButtonData("RD_searchLabel.png"_spr, {"Search" , "For levels", "online"}, "RD_search.png"_spr, 0.9f, menu_selector(CreatorLayer::onOnlineLevels))},
@@ -445,7 +450,10 @@ class $modify(CrazyLayer, MenuLayer) {
 			auto data = mainButtons.at(id);
 			auto rdBtn = RDButton::create(this, data.m_titleSpr, data.m_description, data.m_iconSpr, data.m_iconScale, data.m_selector, id);
 			if (id == "quests-button") rdBtn->m_completedQuests = questsCompleted;
-			if (id == "gauntlets-button") rdBtn->setTag(20260814);
+			if (id == "quests-button" || id == "gauntlets-button") {
+				rdBtn->setTag(20260814);
+				rdBtn->setUserFlag("please-set-from-redash"_spr, true);
+			}
 			mainMenu->addChild(rdBtn);
 		}
 
@@ -460,7 +468,10 @@ class $modify(CrazyLayer, MenuLayer) {
 				button->setID(id);
 				rightMenu->addChild(button);
 				if (id == "quests-button") m_fields->m_questBtn = button;
-				if (id == "gauntlets-button") button->setTag(20260814);
+				if (id == "quests-button" || id == "gauntlets-button") {
+					button->setTag(20260814);
+					button->setUserFlag("please-set-from-redash"_spr, true);
+				}
 			}
 		}
 
@@ -605,6 +616,7 @@ class $modify(CrazyLayer, MenuLayer) {
 		auto treasureBtn = CCMenuItemSpriteExtra::create(treasureSpr, this, menu_selector(CreatorLayer::onTreasureRoom));
 		treasureBtn->setID("treasure-room-button");
 		treasureBtn->setTag(20260814);
+		treasureBtn->setUserFlag("please-set-from-redash"_spr, true);
 		menuButUnder->addChild(treasureBtn);
 		bottomX -= treasureBtn->getScaledContentWidth()*menuButUnder->getScale();
 
@@ -641,6 +653,7 @@ class $modify(CrazyLayer, MenuLayer) {
 		auto vaultBtn = CCMenuItemSpriteExtra::create(CCSprite::createWithSpriteFrameName(gsm->getStat("13") > 49 ? "GJ_lock_open_001.png" : "GJ_lockGray_001.png"), this, menu_selector(CreatorLayer::onSecretVault));
 		vaultBtn->setID("secret-vault-button");
 		vaultBtn->setTag(20260814);
+		vaultBtn->setUserFlag("please-set-from-redash"_spr, true);
 		topMenu->addChild(vaultBtn);
 		topX -= 7.5;
 		topX -= vaultBtn->getScaledContentWidth()*topMenu->getScale();

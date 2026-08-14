@@ -5,7 +5,7 @@ using namespace geode::prelude;
 
 class $modify(CreatorLayer) {
 	void onChallenge(CCObject* sender) {
-		if (auto layer = CCDirector::sharedDirector()->getRunningScene()->getChildByType<MenuLayer>(0)) {
+		if (sender && (sender->getTag() == 20260814 || typeinfo_cast<CCNode*>(sender) && typeinfo_cast<CCNode*>(sender)->getUserFlag("please-set-from-redash"_spr))) {
 			auto popup = ChallengesPage::create();
 			popup->show();
 			if (!Variables::didGetGJChallenge) {
@@ -16,18 +16,18 @@ class $modify(CreatorLayer) {
 		}
 		CreatorLayer::onChallenge(sender);
 	}
-	void onGauntlets(CCObject* sender) {
-		if (sender && sender->getTag() == 20260814) Variables::isFromRedash = true;
-		CreatorLayer::onGauntlets(sender);
-	}
 	void onTreasureRoom(CCObject* sender) {
-		if (sender && sender->getTag() == 20260814) Variables::isFromRedash = true;
-		CreatorLayer::onTreasureRoom(sender);
+		if (sender && (sender->getTag() == 20260814 || typeinfo_cast<CCNode*>(sender) && typeinfo_cast<CCNode*>(sender)->getUserFlag("please-set-from-redash"_spr))) {
+			Variables::isFromRedash = true;
+			CCDirector::get()->pushScene(CCTransitionFade::create(.5, SecretRewardsLayer::scene(false)));
+		}
 		if (GameStatsManager::get()->getStat("21") < 5) Variables::isFromRedash = false;
 	}
 	void onSecretVault(CCObject* sender) {
-		if (sender && sender->getTag() == 20260814) Variables::isFromRedash = true;
-		CreatorLayer::onSecretVault(sender);
+		if (sender && (sender->getTag() == 20260814 || typeinfo_cast<CCNode*>(sender) && typeinfo_cast<CCNode*>(sender)->getUserFlag("please-set-from-redash"_spr))) {
+			Variables::isFromRedash = true;
+			CCDirector::get()->pushScene(CCTransitionFade::create(.5, SecretLayer2::scene()));
+		}
 		if (GameStatsManager::get()->getStat("13") < 0x32) Variables::isFromRedash = false;
 	}
 };
