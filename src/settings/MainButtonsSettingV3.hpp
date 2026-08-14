@@ -11,40 +11,40 @@ extern matjson::Value ALL_BUTTONS;
 
 class MainButtonsSettingV3 : public SettingV3 {
 protected:
-    matjson::Value m_buttons = DEFAULT_BUTTONS;
+	matjson::Value m_buttons = DEFAULT_BUTTONS;
 public:
-    static Result<std::shared_ptr<SettingV3>> parse(
-        std::string const& key,
-        std::string const& modID,
-        matjson::Value const& json
-    );
+	static Result<std::shared_ptr<SettingV3>> parse(
+		std::string const& key,
+		std::string const& modID,
+		matjson::Value const& json
+	);
 
-    bool load(const matjson::Value& json) override;
-    bool save(matjson::Value& json) const override;
-    SettingNodeV3* createNode(float width) override;
-    bool isDefaultValue() const override;
-    void reset() override;
+	bool load(const matjson::Value& json) override;
+	bool save(matjson::Value& json) const override;
+	SettingNodeV3* createNode(float width) override;
+	bool isDefaultValue() const override;
+	void reset() override;
 
-    matjson::Value getButtons() const {
-        return m_buttons;
-    }
-    void setButtons(matjson::Value const& buttons) {
-        m_buttons = buttons;
-    }
-    matjson::Value getNonButtons() const {
-        auto res = matjson::Value::array();
+	matjson::Value getButtons() const {
+		return m_buttons;
+	}
+	void setButtons(matjson::Value const& buttons) {
+		m_buttons = buttons;
+	}
+	matjson::Value getNonButtons() const {
+		auto res = matjson::Value::array();
 
-        if (!m_buttons.isArray()) {
-            log::error("m_buttons is not an array!");
-            return res;
-        }
-        auto array = m_buttons.asArray().unwrap();
-        
-        for (auto& button : ALL_BUTTONS) {
-            if (std::find(array.begin(), array.end(), button.asString().unwrapOr("")) == array.end()) {
-                res.push(button);
-            }
-        }
-        return res;
-    }
+		if (!m_buttons.isArray()) {
+			log::error("m_buttons is not an array!");
+			return res;
+		}
+		auto array = m_buttons.asArray().unwrap();
+
+		for (auto& button : ALL_BUTTONS) {
+			if (std::find(array.begin(), array.end(), button.asString().unwrapOr("")) == array.end()) {
+				res.push(button);
+			}
+		}
+		return res;
+	}
 };

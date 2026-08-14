@@ -7,40 +7,40 @@ using namespace geode::prelude;
 
 class RDTimelyNode : public CCNode {
 public:
-    // async::TaskHolder<geode::utils::web::WebResponse> m_listener;
-    geode::Ref<geode::LazySprite> m_lazySprite;
+	// async::TaskHolder<geode::utils::web::WebResponse> m_listener;
+	geode::Ref<geode::LazySprite> m_lazySprite;
 
-    GJGameLevel* m_currentLevel;
+	GJGameLevel* m_currentLevel;
 
-    CCNode* m_mainNode;
-    CCMenu* m_menu;
-    CCMenu* m_bonusMenu;
-    geode::NineSlice* m_innerBG;
-    CCLabelBMFont* m_timeLabel;
-    CCLabelBMFont* m_timeLeftLabel;
-    LoadingCircle* m_loadingCircle;
-    CCMenuItemSpriteExtra* m_viewButton;
-    CCMenuItemSpriteExtra* m_skipButton;
-    CCMenuItemSpriteExtra* m_reloadButton;
-    CCMenuItemSpriteExtra* m_safeButton;
-    
-    void onView(CCObject* sender);
-    void onCreatorLabel(CCObject* sender);
-    
-    void downloadLevelFailed();
-    void downloadThumbnailFinished(CCImage* image);
-    void downloadThumbnailFinishedModern();
-    void downloadThumbnailFail();
+	CCNode* m_mainNode;
+	CCMenu* m_menu;
+	CCMenu* m_bonusMenu;
+	geode::NineSlice* m_innerBG;
+	CCLabelBMFont* m_timeLabel;
+	CCLabelBMFont* m_timeLeftLabel;
+	LoadingCircle* m_loadingCircle;
+	CCMenuItemSpriteExtra* m_viewButton;
+	CCMenuItemSpriteExtra* m_skipButton;
+	CCMenuItemSpriteExtra* m_reloadButton;
+	CCMenuItemSpriteExtra* m_safeButton;
 
-    virtual bool init(CCSize size, std::string id, float scale);
-    virtual geode::NineSlice* createBG(CCSize size, float scale) = 0;
-    virtual void onSkipLevel(CCObject* sender) = 0;
-    virtual void onReload(CCObject* sender) = 0;
-    virtual void onTheSafe(CCObject* sender) = 0;
-    virtual void onClaimReward(CCObject* sender) = 0;
+	void onView(CCObject* sender);
+	void onCreatorLabel(CCObject* sender);
 
-    virtual void setupLevelMenu(GJGameLevel* level);
-    virtual void setupBonusMenu(GJGameLevel* level) = 0;
+	void downloadLevelFailed();
+	void downloadThumbnailFinished(CCImage* image);
+	void downloadThumbnailFinishedModern();
+	void downloadThumbnailFail();
+
+	virtual bool init(CCSize size, std::string id, float scale);
+	virtual geode::NineSlice* createBG(CCSize size, float scale) = 0;
+	virtual void onSkipLevel(CCObject* sender) = 0;
+	virtual void onReload(CCObject* sender) = 0;
+	virtual void onTheSafe(CCObject* sender) = 0;
+	virtual void onClaimReward(CCObject* sender) = 0;
+
+	virtual void setupLevelMenu(GJGameLevel* level);
+	virtual void setupBonusMenu(GJGameLevel* level) = 0;
 
 
 };

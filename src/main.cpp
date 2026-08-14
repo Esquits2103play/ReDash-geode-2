@@ -229,7 +229,7 @@ class $modify(CrazyLayer, MenuLayer) {
 		auto glm = GameLevelManager::sharedState();
 		auto gm = GameManager::sharedState();
 		auto winSize = CCDirector::sharedDirector()->getWinSize();
-		
+
 		if (Variables::WeeklyLeft < 1) {
 			glm->getGJDailyLevelState(GJTimedLevelType::Weekly);
 		}
@@ -238,7 +238,7 @@ class $modify(CrazyLayer, MenuLayer) {
 		}
 		if (Variables::EventLeft < 1) {
 			glm->getGJDailyLevelState(GJTimedLevelType::Event);
-		}		
+		}
 
 		if (!Mod::get()->getSettingValue<bool>("hide-bottom-buttons-texts")) {
 			if (!Mod::get()->getSettingValue<bool>("leaderboard-check") || GJAccountManager::get()->m_accountID == 0) {
@@ -249,7 +249,7 @@ class $modify(CrazyLayer, MenuLayer) {
 			}
 		}
 
-		CrazyLayer::setupButtons();		
+		CrazyLayer::setupButtons();
 
 		// MAIN MENU CHANGES (MIGHT BE BREAKING SOME STUFF) - ninXout
 		// no it ain't - Weebify
@@ -441,27 +441,25 @@ class $modify(CrazyLayer, MenuLayer) {
 		auto mainButtonsSetting = static_pointer_cast<MainButtonsSettingV3>(mod->getSetting("main-buttons-selection"));
 		for (auto& button : mainButtonsSetting->getButtons()) {
 			auto id = button.asString().unwrapOrDefault();
-			if (mainButtons.find(id) != mainButtons.end()) {
-				auto data = mainButtons[id];
-				auto rdBtn = RDButton::create(this, data.m_titleSpr, data.m_description, data.m_iconSpr, data.m_iconScale, data.m_selector, id);
-				if (id == "quests-button") rdBtn->m_completedQuests = questsCompleted;
-				mainMenu->addChild(rdBtn);
-			}
+			if (!mainButtons.contains(id)) continue;
+			auto data = mainButtons.at(id);
+			auto rdBtn = RDButton::create(this, data.m_titleSpr, data.m_description, data.m_iconSpr, data.m_iconScale, data.m_selector, id);
+			if (id == "quests-button") rdBtn->m_completedQuests = questsCompleted;
+			mainMenu->addChild(rdBtn);
 		}
 
 		for (auto& b : mainButtonsSetting->getNonButtons()) {
 			auto id = b.asString().unwrapOrDefault();
 			if (id != "the-map-button" && id != "versus-button") {
-				if (mainButtons.find(id) != mainButtons.end()) {
-					auto data = mainButtons[id];
-					auto button = CCMenuItemSpriteExtra::create(CCSprite::createWithSpriteFrameName((data.m_iconSpr.substr(0, data.m_iconSpr.length() - 4) + "2.png").c_str()), this, data.m_selector);
-					button->m_baseScale = 0.9;
-					button->setScale(0.9);
-					button->setID(id);
-					rightMenu->addChild(button);
-
-					if (id == "quests-button") m_fields->m_questBtn = button;
-				}
+				if (!mainButtons.contains(id)) continue;
+				auto data = mainButtons.at(id);
+				auto button = CCMenuItemSpriteExtra::create(CCSprite::createWithSpriteFrameName((data.m_iconSpr.substr(0, data.m_iconSpr.length() - 4) + "2.png").c_str()), this, data.m_selector);
+				button->m_baseScale = 0.9;
+				button->setScale(0.9);
+				button->setID(id);
+				rightMenu->addChild(button);
+				if (id == "quests-button") m_fields->m_questBtn = button;
+				if (id == "gauntlets-button") button->setTag(20260814);
 			}
 		}
 
@@ -472,12 +470,12 @@ class $modify(CrazyLayer, MenuLayer) {
 			piVar2->setPosition(m_fields->m_questBtn->getContentSize() - ccp(4,8));
 			piVar2->setID("quest-notif"_spr);
 			m_fields->m_questBtn->addChild(piVar2, 1);
-			
+
 			if (questsCompleted > 0) {
 				piVar2->setVisible(true);
 			}
 		}
-		
+
 		mainMenu->updateLayout();
 		menu->addChild(mainMenu);
 
@@ -605,6 +603,7 @@ class $modify(CrazyLayer, MenuLayer) {
 		treasureSpr->setScale(1.25f * ((gm->getUGV("5") && addCreatorButton) ? 200.f / 230.f : 1.f));
 		auto treasureBtn = CCMenuItemSpriteExtra::create(treasureSpr, this, menu_selector(CreatorLayer::onTreasureRoom));
 		treasureBtn->setID("treasure-room-button");
+		treasureBtn->setTag(20260814);
 		menuButUnder->addChild(treasureBtn);
 		bottomX -= treasureBtn->getScaledContentWidth()*menuButUnder->getScale();
 
@@ -640,6 +639,7 @@ class $modify(CrazyLayer, MenuLayer) {
 
 		auto vaultBtn = CCMenuItemSpriteExtra::create(CCSprite::createWithSpriteFrameName(gsm->getStat("13") > 49 ? "GJ_lock_open_001.png" : "GJ_lockGray_001.png"), this, menu_selector(CreatorLayer::onSecretVault));
 		vaultBtn->setID("secret-vault-button");
+		vaultBtn->setTag(20260814);
 		topMenu->addChild(vaultBtn);
 		topX -= 7.5;
 		topX -= vaultBtn->getScaledContentWidth()*topMenu->getScale();
@@ -683,7 +683,7 @@ class $modify(CrazyLayer, MenuLayer) {
 				// bottomMenu->setUserObject("orientation", CCInteger::create(0)); // VERTICAL
 				// bottomMenu->setUserObject("element-count", CCInteger::create(5));
 			// }
-			
+
 			// if (pagesMod->getSettingValue<bool>("menulayer-right-menu")) {
 				// rightMenu->setLayout(static_cast<RowLayout*>(rightMenu->getLayout())->setAutoScale(false)->setAxisAlignment(AxisAlignment::Center));
 				rightMenu->setScale(0.95);
@@ -699,10 +699,10 @@ class $modify(CrazyLayer, MenuLayer) {
 		return true;
 	}
 
-    // key shortcuts still go to 1st page (stereo madness) so do catch-all here
-    void onPlay(CCObject* sender) {
-        RDMainButton::repeatedLogic();
-    }
+	// key shortcuts still go to 1st page (stereo madness) so do catch-all here
+	void onPlay(CCObject* sender) {
+		RDMainButton::repeatedLogic();
+	}
 };
 
 class $modify(test, ChallengesPage) {
@@ -738,26 +738,27 @@ $on_mod(Loaded) {
 	listener.spawn(
 		req.get("https://codeberg.org/RayDeeUx/ReDash/raw/branch/geode-v5/mod.json"),
 		[](geode::utils::web::WebResponse res) {
-			if (!res.ok() || res.code() != 200) return;
+			if (!res.ok() || res.code() != 200) return log::error("!res.ok() || res.code() != 200");
 
 			auto resStr = res.string();
-			if (resStr.isErr()) return;
+			if (resStr.isErr()) return log::error("resStr.isErr()");
 
 			std::string str = resStr.unwrap();
-			if (str.empty()) return;
+			if (str.empty()) return log::error("str.empty()");
 
 			auto parsedJson = matjson::parse(str);
-			if (parsedJson.isErr()) return;
+			if (parsedJson.isErr()) return log::error("parsedJson.isErr()");
 
 			auto json = parsedJson.unwrap();
-			if (!json.contains("latestGauntlet")) return;
+			if (!json.contains("latestGauntlet")) return log::error("!json.contains(\"latestGauntlet\")");
 
 			auto dataConfirmed = json["latestGauntlet"];
 
 			auto unwrappedGauntlet = dataConfirmed.asString();
-			if (unwrappedGauntlet.isErr()) return;
+			if (unwrappedGauntlet.isErr()) return log::error("unwrappedGauntlet.isErr()");
 
 			Variables::LatestGauntlet = unwrappedGauntlet.unwrap();
+			log::info("Variables::LatestGauntlet: {}", Variables::LatestGauntlet);
 		}
 	);
 }

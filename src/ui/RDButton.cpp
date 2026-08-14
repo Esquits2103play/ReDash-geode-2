@@ -2,7 +2,7 @@
 #include "../Variables.hpp"
 
 bool RDButton::init(CCObject* target, std::string title, std::vector<std::string> description, std::string sprite, float spriteScale, cocos2d::SEL_MenuHandler callback, std::string id) {
-    auto spriteNode = CCNode::create();
+	auto spriteNode = CCNode::create();
 
 	auto buttonSpr1 = geode::NineSlice::create("longButtonHalf-1.png"_spr);
 	buttonSpr1->setContentSize({150.f, 35.f});
@@ -21,12 +21,12 @@ bool RDButton::init(CCObject* target, std::string title, std::vector<std::string
 	// buttonSpr->setPosition(ccp(75.f, 35.f));
 	// spriteNode->addChild(buttonSpr, -1);
 
-    auto icon = CCSprite::createWithSpriteFrameName(sprite.c_str());
-    icon->setScale(spriteScale);
-    icon->setPosition(ccp(148, 35) - ccp(icon->getScaledContentWidth()/2, 0));
+	auto icon = CCSprite::createWithSpriteFrameName(sprite.c_str());
+	icon->setScale(spriteScale);
+	icon->setPosition(ccp(148, 35) - ccp(icon->getScaledContentWidth()/2, 0));
 	if (id == "saved-button") icon->setPositionX(icon->getPositionX() + 5.f);
 	icon->setID("icon-sprite");
-    spriteNode->addChild(icon);
+	spriteNode->addChild(icon);
 
 	auto labelMenu = CCMenu::create();
 	if (!Mod::get()->getSettingValue<bool>("ltr-texts")) {
@@ -77,19 +77,19 @@ bool RDButton::init(CCObject* target, std::string title, std::vector<std::string
 	}
 
 	auto loadingCircle = LoadingCircle::create();
-    loadingCircle->setScale(0.65f);
-    loadingCircle->setContentSize({ 0 , 0 });
+	loadingCircle->setScale(0.65f);
+	loadingCircle->setContentSize({ 0 , 0 });
 	if (Mod::get()->getSettingValue<bool>("ltr-texts")) {
-    	loadingCircle->setPosition(labelMenu->getPosition() + ccp(labelMenu->getContentWidth()/2, 0));
+		loadingCircle->setPosition(labelMenu->getPosition() + ccp(labelMenu->getContentWidth()/2, 0));
 	} else {
-    	loadingCircle->setPosition(labelMenu->getPosition() - ccp(labelMenu->getContentWidth()/2, 0));
+		loadingCircle->setPosition(labelMenu->getPosition() - ccp(labelMenu->getContentWidth()/2, 0));
 	}
-    loadingCircle->setVisible(false);
-    loadingCircle->m_sprite->setPosition({ 0 , 0 });
-    loadingCircle->m_sprite->runAction(CCRepeatForever::create(CCRotateBy::create(1, 360)));
-    loadingCircle->setID("leaderboards-loading-circle");
-    spriteNode->addChild(loadingCircle, 2);
-    m_loadingCircle = loadingCircle;
+	loadingCircle->setVisible(false);
+	loadingCircle->m_sprite->setPosition({ 0 , 0 });
+	loadingCircle->m_sprite->runAction(CCRepeatForever::create(CCRotateBy::create(1, 360)));
+	loadingCircle->setID("leaderboards-loading-circle");
+	spriteNode->addChild(loadingCircle, 2);
+	m_loadingCircle = loadingCircle;
 
 	if (!Mod::get()->getSettingValue<bool>("hide-bottom-buttons-texts")) {
 		if (id == "leaderboards-button") {
@@ -108,7 +108,7 @@ bool RDButton::init(CCObject* target, std::string title, std::vector<std::string
 		}
 	}
 
-    if (!CCMenuItemSpriteExtra::init(spriteNode, nullptr, target, callback)) return false;
+	if (!CCMenuItemSpriteExtra::init(spriteNode, nullptr, target, callback)) return false;
 
 	this->setContentSize({150.f, 70.f});
 	this->m_scaleMultiplier = 1.1f;
@@ -150,11 +150,11 @@ void RDButton::updateQuestsLabel() {
 }
 
 RDButton* RDButton::create(CCObject* target, std::string title, std::vector<std::string> description, std::string sprite, float spriteScale, cocos2d::SEL_MenuHandler callback, std::string id) {
-    auto ret = new RDButton();
-    if (ret && ret->init(target, title, description, sprite, spriteScale, callback, id)) {
-        ret->autorelease();
-        return ret;
-    }
-    CC_SAFE_DELETE(ret);
-    return nullptr;
+	auto ret = new RDButton();
+	if (ret && ret->init(target, title, description, sprite, spriteScale, callback, id)) {
+		ret->autorelease();
+		return ret;
+	}
+	CC_SAFE_DELETE(ret);
+	return nullptr;
 }
