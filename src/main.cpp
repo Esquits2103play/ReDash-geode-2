@@ -445,6 +445,7 @@ class $modify(CrazyLayer, MenuLayer) {
 			auto data = mainButtons.at(id);
 			auto rdBtn = RDButton::create(this, data.m_titleSpr, data.m_description, data.m_iconSpr, data.m_iconScale, data.m_selector, id);
 			if (id == "quests-button") rdBtn->m_completedQuests = questsCompleted;
+			if (id == "gauntlets-button") rdBtn->setTag(20260814);
 			mainMenu->addChild(rdBtn);
 		}
 
