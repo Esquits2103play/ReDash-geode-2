@@ -281,8 +281,10 @@ class $modify(CrazyLayer, MenuLayer) {
 		RD_SETVISIBLE_SAFE(this, "click-gamepad-icon", false);
 		RD_SETVISIBLE_SAFE(this, "click-gamepad-label", false);
 
+		const bool isLoggedIn = GJAccountManager::get()->m_accountID > 0;
+
 		auto bottomMenu = this->getChildByID("bottom-menu");
-		bottomMenu->setScale(0.75f);
+		bottomMenu->setScale(0.6f);
 		bottomMenu->setLayout(
 			ColumnLayout::create()
 				->setAxisReverse(true)
@@ -292,16 +294,17 @@ class $modify(CrazyLayer, MenuLayer) {
 		);
 		bottomMenu->setPositionX(winSize.width - 29.f);
 		bottomMenu->setContentWidth(60.f);
-		if (GJAccountManager::get()->m_accountID == 0) {
+		if (!isLoggedIn) {
 			bottomMenu->setPositionY(winSize.height/2);
 			bottomMenu->setContentHeight(385.f);
 		} else {
 			bottomMenu->setPositionY(winSize.height/2 + 30.f);
 			bottomMenu->setContentHeight(305.f);
 		}
+		bottomMenu->setPositionY(bottomMenu->getPositionY() - 7.5f);
 		bottomMenu->updateLayout();
 		bottomMenu->setZOrder(1);
-		static_cast<PageMenu*>(bottomMenu)->setPaged(5, PageOrientation::VERTICAL, bottomMenu->getContentHeight() - 2, -13);
+		static_cast<PageMenu*>(bottomMenu)->setPaged(5, PageOrientation::VERTICAL, bottomMenu->getContentHeight() + 45, 0);
 
 		auto sideMenu = this->getChildByID("side-menu");
 		if (sideMenu) {
@@ -324,8 +327,8 @@ class $modify(CrazyLayer, MenuLayer) {
 		bottomMenu->updateLayout();
 
 		auto rightMenu = this->getChildByID("right-side-menu");
-		rightMenu->setPosition(ccp(157.5f, 25.f));
 		rightMenu->setScale(0.75f);
+		rightMenu->setPosition(ccp(157.5f, 25.f));
 		rightMenu->setLayout(
 			RowLayout::create()
 				->setAxisAlignment(AxisAlignment::Start)
@@ -337,7 +340,7 @@ class $modify(CrazyLayer, MenuLayer) {
 		rightMenu->setContentHeight(60.f);
 		rightMenu->updateLayout();
 		rightMenu->getChildByID("daily-chest-button")->setZOrder(4);
-        static_cast<PageMenu*>(rightMenu)->setPaged(7, PageOrientation::HORIZONTAL, 315, -13);
+		static_cast<PageMenu*>(rightMenu)->setPaged(8, PageOrientation::HORIZONTAL, 270, -3);
 
 		auto playerUsername = this->getChildByID("player-username");
 		playerUsername->setScale(playerUsername->getScale() - 0.1f);
@@ -352,6 +355,11 @@ class $modify(CrazyLayer, MenuLayer) {
 		profileMenu->setPositionY(playerUsername->getPositionY() - playerUsername->getScaledContentHeight()/2 - profileMenu->getScaledContentHeight()/2 - 1.f);
 		profileMenu->setZOrder(1);
 		profileMenu->updateLayout();
+
+		if (isLoggedIn) {
+			profileMenu->setPositionY(profileMenu->getPositionY() - 32.5f);
+			playerUsername->setPositionY(playerUsername->getPositionY() - 32.5f);
+		}
 
 		// NEW STUFF YAYY :D - ninXout
 		// yay - Weebify
@@ -590,8 +598,8 @@ class $modify(CrazyLayer, MenuLayer) {
 			creatorBtn->setID("creator-layer-button");
 			menuButUnder->addChild(creatorBtn);
 			bottomX -= creatorBtn->getScaledContentWidth()*menuButUnder->getScale();
-			static_cast<PageMenu*>(rightMenu)->setPaged(8, PageOrientation::HORIZONTAL, 270, -13);
-			rightMenu->setPositionX(rightMenu->getPositionX() - 25);
+			static_cast<PageMenu*>(rightMenu)->setPaged(5, PageOrientation::HORIZONTAL, 210, -73);
+			rightMenu->setPositionX(rightMenu->getPositionX() - 5);
 		}
 		auto treasureSpr = CCSprite::createWithSpriteFrameName(gm->getUGV("5") ? "secretDoorBtn_open_001.png" : "secretDoorBtn_closed_001.png");
 		treasureSpr->setScale(1.25f * ((gm->getUGV("5") && addCreatorButton) ? 200.f / 230.f : 1.f));
