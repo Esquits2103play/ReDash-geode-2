@@ -1,6 +1,7 @@
 # Overcharged Main Menu Changelog
 ## v1.2.4
 - Move things to Codeberg so the "Latest Gauntlet" information is more accurate
+    - Incidentally, fix the latest gauntlet being, ironically, out of date
 - Adjust some more positioning numbers, probably
 - Fix some scene stack navigation things again
 ## v1.2.3

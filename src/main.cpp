@@ -775,10 +775,8 @@ class $modify(test, ChallengesPage) {
 };
 
 $on_mod(Loaded) {
-	async::TaskHolder<geode::utils::web::WebResponse> listener;
-
 	auto req = web::WebRequest();
-	listener.spawn(
+	async::spawn(
 		req.get("https://codeberg.org/RayDeeUx/ReDash/raw/branch/geode-v5/mod.json"),
 		[](geode::utils::web::WebResponse res) {
 			if (!res.ok() || res.code() != 200) return log::error("!res.ok() || res.code() != 200");
@@ -795,9 +793,10 @@ $on_mod(Loaded) {
 			auto json = parsedJson.unwrap();
 			if (!json.contains("latestGauntlet")) return log::error("!json.contains(\"latestGauntlet\")");
 
-			auto dataConfirmed = json["latestGauntlet"];
+			auto dataConfirmed = json.get("latestGauntlet");
+			if (dataConfirmed.isErr()) return log::error("dataConfirmed.isErr()");
 
-			auto unwrappedGauntlet = dataConfirmed.asString();
+			auto unwrappedGauntlet = dataConfirmed.unwrap().asString();
 			if (unwrappedGauntlet.isErr()) return log::error("unwrappedGauntlet.isErr()");
 
 			Variables::LatestGauntlet = unwrappedGauntlet.unwrap();
