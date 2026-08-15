@@ -8,15 +8,25 @@ class $modify(CCKeypadDispatcher) {
 	bool dispatchKeypadMSG(cocos2d::ccKeypadMSGType type) {
 		// log::info("type: {}", static_cast<int>(type));
 		// log::info("is kTypeBackClicked: {}", type == ccKeypadMSGType::kTypeBackClicked);
-		if (type == ccKeypadMSGType::kTypeBackClicked && CCScene::get()->getUserFlag("from-redash"_spr)) {
-			CCDirector::sharedDirector()->popSceneWithTransition(.5, kPopTransitionFade);
-			if (geode::utils::string::toLower(static_cast<std::string>(FMODAudioEngine::get()->getActiveMusic(0))) != geode::utils::string::toLower(static_cast<std::string>(GameManager::get()->getMenuMusicFile()))) GameManager::get()->fadeInMenuMusic();
-			return true;
+		if (CCNode* firstChild = CCScene::get()->getChildByIndex(0); firstChild && type == ccKeypadMSGType::kTypeBackClicked && (Variables::isFromRedash || CCScene::get()->getUserFlag("from-redash"_spr))) {
+			const std::string_view firstChildName = geode::cocos::getObjectName(firstChild);
+			if (firstChildName == "GauntletSelectLayer") {
+				static_cast<GauntletSelectLayer*>(firstChild)->onBack(nullptr);
+				return true;
+			}
+			if (firstChildName == "SecretRewardsLayer") {
+				static_cast<SecretRewardsLayer*>(firstChild)->onBack(nullptr);
+				return true;
+			}
+			if (firstChildName == "SecretLayer2") {
+				static_cast<SecretLayer2*>(firstChild)->onBack(nullptr);
+				return true;
+			}
 		}
 		return CCKeypadDispatcher::dispatchKeypadMSG(type);
 	}
 };
-
+// CHILD ACCESS TYPEINFO CASTS
 #include <Geode/modify/CCKeyboardDispatcher.hpp>
 class $modify(CCKeyboardDispatcher) {
 	bool dispatchKeyboardMSG(enumKeyCodes key, bool isKeyDown, bool isKeyRepeat, double ts) {
@@ -25,10 +35,20 @@ class $modify(CCKeyboardDispatcher) {
 		// log::info("isKeyDown: {}", isKeyDown);
 		// log::info("isKeyRepeat: {}", isKeyRepeat);
 		// log::info("ts: {}", ts);
-		if (key == KEY_Escape && CCScene::get()->getUserFlag("from-redash"_spr) && isKeyDown && !isKeyRepeat) {
-			CCDirector::sharedDirector()->popSceneWithTransition(.5, kPopTransitionFade);
-			if (geode::utils::string::toLower(static_cast<std::string>(FMODAudioEngine::get()->getActiveMusic(0))) != geode::utils::string::toLower(static_cast<std::string>(GameManager::get()->getMenuMusicFile()))) GameManager::get()->fadeInMenuMusic();
-			return true;
+		if (CCNode* firstChild = CCScene::get()->getChildByIndex(0); firstChild && key == KEY_Escape && (Variables::isFromRedash || CCScene::get()->getUserFlag("from-redash"_spr)) && isKeyDown) {
+			const std::string_view firstChildName = geode::cocos::getObjectName(firstChild);
+			if (firstChildName == "GauntletSelectLayer") {
+				static_cast<GauntletSelectLayer*>(firstChild)->onBack(nullptr);
+				return true;
+			}
+			if (firstChildName == "SecretRewardsLayer") {
+				static_cast<SecretRewardsLayer*>(firstChild)->onBack(nullptr);
+				return true;
+			}
+			if (firstChildName == "SecretLayer2") {
+				static_cast<SecretLayer2*>(firstChild)->onBack(nullptr);
+				return true;
+			}
 		}
 		return CCKeyboardDispatcher::dispatchKeyboardMSG(key, isKeyDown, isKeyRepeat, ts);
 	}
