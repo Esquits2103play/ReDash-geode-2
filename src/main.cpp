@@ -227,6 +227,21 @@ class $modify(CrazyLayer, MenuLayer) {
 		CCDirector::get()->pushScene(CCTransitionFade::create(.5, scene));
 	}
 
+	void stupidScheduler(float dt) {
+		const bool isLoggedIn = GJAccountManager::get()->m_accountID > 0;
+
+		auto bottomMenu = this->getChildByID("bottom-menu-navigation-menu");
+		auto playerUsername = this->getChildByID("player-username");
+		auto profileMenu = this->getChildByID("profile-menu");
+
+		if (!playerUsername || !profileMenu || !bottomMenu) return;
+		if (!playerUsername->getUserObject("original-yposition"_spr) || !profileMenu->getUserObject("original-yposition"_spr)) return;
+
+		const bool shouldAdjust = isLoggedIn && bottomMenu;
+		profileMenu->setPositionY(static_cast<CCFloat*>(profileMenu->getUserObject("original-yposition"_spr))->getValue() - (shouldAdjust ? 3.5f : 0.f));
+		playerUsername->setPositionY(static_cast<CCFloat*>(playerUsername->getUserObject("original-yposition"_spr))->getValue() - (shouldAdjust ? 3.5f : 0.f));
+	}
+
 	bool init() {
 		if (!MenuLayer::init()) return false;
 
@@ -331,6 +346,14 @@ class $modify(CrazyLayer, MenuLayer) {
 			}
 		}
 
+		auto profileMenu = this->getChildByID("profile-menu");
+		if (!profileMenu) profileMenu = this->m_profileButton->getParent();
+		for (CCNode* node : profileMenu->getChildrenExt()) {
+			if (!node || node == this->m_profileButton) continue;
+			node->removeFromParent();
+			bottomMenu->addChild(node);
+		}
+
 		bottomMenu->updateLayout();
 
 		auto rightMenu = this->getChildByID("right-side-menu");
@@ -352,21 +375,25 @@ class $modify(CrazyLayer, MenuLayer) {
 		auto playerUsername = this->getChildByID("player-username");
 		playerUsername->setScale(playerUsername->getScale() - 0.1f);
 		playerUsername->setPositionX(bottomMenu->getPositionX());
-		playerUsername->setPositionY(bottomMenu->getPositionY() - bottomMenu->getScaledContentHeight()/2 - playerUsername->getScaledContentHeight()/2 + 2.9f);
+		playerUsername->setPositionY(bottomMenu->getPositionY() - bottomMenu->getScaledContentHeight()/2 - playerUsername->getScaledContentHeight()/2 + 2.9f - 24.f);
 		if (playerUsername->getScaledContentWidth() > 54.f) {
 			playerUsername->setScale(54.f / playerUsername->getContentWidth());
 		}
-		auto profileMenu = this->getChildByID("profile-menu");
 		profileMenu->setScale(0.75f);
 		profileMenu->setPositionX(playerUsername->getPositionX() + profileMenu->getScaledContentWidth()/2 - 20.625f);
-		profileMenu->setPositionY(playerUsername->getPositionY() - playerUsername->getScaledContentHeight()/2 - profileMenu->getScaledContentHeight()/2 - 1.f);
+		profileMenu->setPositionY(playerUsername->getPositionY() - playerUsername->getScaledContentHeight()/2 - profileMenu->getScaledContentHeight()/2 - 1.f - 4.f);
 		profileMenu->setZOrder(1);
 		profileMenu->updateLayout();
 
-		if (isLoggedIn) {
-			profileMenu->setPositionY(profileMenu->getPositionY() - 32.5f);
-			playerUsername->setPositionY(playerUsername->getPositionY() - 32.5f);
+		profileMenu->setUserObject("original-yposition"_spr, CCFloat::create(profileMenu->getPositionY()));
+		playerUsername->setUserObject("original-yposition"_spr, CCFloat::create(playerUsername->getPositionY()));
+
+		if (isLoggedIn && bottomMenu->getChildrenCount() > 5) {
+			profileMenu->setPositionY(profileMenu->getPositionY() - 31.5f);
+			playerUsername->setPositionY(playerUsername->getPositionY() - 31.5f);
 		}
+
+		this->schedule(schedule_selector(CrazyLayer::stupidScheduler), .125f);
 
 		// NEW STUFF YAYY :D - ninXout
 		// yay - Weebify

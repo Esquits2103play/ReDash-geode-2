@@ -2,6 +2,7 @@
 ## v1.2.4
 - Move things to Codeberg so the "Latest Gauntlet" information is more accurate
 - Adjust some more positioning numbers, probably
+- Fix some scene stack navigation things again
 ## v1.2.3
 - Removed Herobrine's attempts to "Reforge-ify" the main menu with a burning dumpster fire's worth of poorly written C++
 ## v1.2.2
