@@ -26,7 +26,8 @@ class $modify(CCKeypadDispatcher) {
 		return CCKeypadDispatcher::dispatchKeypadMSG(type);
 	}
 };
-// CHILD ACCESS TYPEINFO CASTS
+
+#ifndef GEODE_IS_IOS
 #include <Geode/modify/CCKeyboardDispatcher.hpp>
 class $modify(CCKeyboardDispatcher) {
 	bool dispatchKeyboardMSG(enumKeyCodes key, bool isKeyDown, bool isKeyRepeat, double ts) {
@@ -53,6 +54,7 @@ class $modify(CCKeyboardDispatcher) {
 		return CCKeyboardDispatcher::dispatchKeyboardMSG(key, isKeyDown, isKeyRepeat, ts);
 	}
 };
+#endif
 
 #include <Geode/modify/GauntletSelectLayer.hpp>
 class $modify(GauntletSelectLayer) {
