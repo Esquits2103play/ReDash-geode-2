@@ -223,7 +223,7 @@ class $modify(CrazyLayer, MenuLayer) {
 	void onFakeGauntlets(CCObject* sender) {
 		if (sender && (sender->getTag() == 20260814 || typeinfo_cast<CCNode*>(sender) && typeinfo_cast<CCNode*>(sender)->getUserFlag("please-set-from-redash"_spr))) Variables::isFromRedash = true;
 		if (Loader::get()->isModLoaded("dasshu.better-gauntlets")) {
-			Creatorlayer* cl = CreatorLayer::create();
+			CreatorLayer* cl = CreatorLayer::create();
 			cl->onGauntlets(sender);
 			return;
 		}
