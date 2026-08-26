@@ -1,4 +1,6 @@
 # Overcharged Main Menu Changelog
+## v1.2.5
+- Emergency patch to avoid mishaps later on.
 ## v1.2.4
 - Move things to Codeberg so the "Latest Gauntlet" information is more accurate
     - Incidentally, fix the latest gauntlet being, ironically, out of date

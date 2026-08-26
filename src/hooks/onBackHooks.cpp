@@ -22,6 +22,10 @@ class $modify(CCKeypadDispatcher) {
 				static_cast<SecretLayer2*>(firstChild)->onBack(nullptr);
 				return true;
 			}
+			if (firstChildName == "BetterGauntletSelectLayer" && firstChild->getChildByID("back-menu") && firstChild->getChildByID("back-menu")->getChildByType<CCMenuItemSpriteExtra>(0)) {
+				CCDirector::get()->popSceneWithTransition(.5f, kPopTransitionFade);
+				return true;
+			}
 		}
 		return CCKeypadDispatcher::dispatchKeypadMSG(type);
 	}
@@ -48,6 +52,10 @@ class $modify(CCKeyboardDispatcher) {
 			}
 			if (firstChildName == "SecretLayer2") {
 				static_cast<SecretLayer2*>(firstChild)->onBack(nullptr);
+				return true;
+			}
+			if (firstChildName == "BetterGauntletSelectLayer" && firstChild->getChildByID("back-menu") && firstChild->getChildByID("back-menu")->getChildByType<CCMenuItemSpriteExtra>(0)) {
+				CCDirector::get()->popSceneWithTransition(.5f, kPopTransitionFade);
 				return true;
 			}
 		}
