@@ -222,7 +222,11 @@ class $modify(CrazyLayer, MenuLayer) {
 
 	void onFakeGauntlets(CCObject* sender) {
 		if (sender && (sender->getTag() == 20260814 || typeinfo_cast<CCNode*>(sender) && typeinfo_cast<CCNode*>(sender)->getUserFlag("please-set-from-redash"_spr))) Variables::isFromRedash = true;
-		if (Loader::get()->isModLoaded("")) return CreatorLayer::onGauntlets(sender);
+		if (Loader::get()->isModLoaded("dasshu.better-gauntlets")) {
+			Creatorlayer* cl = CreatorLayer::create();
+			cl->onGauntlets(sender);
+			return;
+		}
 		CCScene* scene = GauntletSelectLayer::scene(false);
 		scene->setUserFlag("from-redash"_spr, true);
 		CCDirector::get()->pushScene(CCTransitionFade::create(.5, scene));
