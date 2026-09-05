@@ -90,6 +90,16 @@ class $modify(CrazyLayer, MenuLayer) {
 		if (startBtn) startBtn->activate();
 	}
 
+	void noOneDeservesToBeSpecial() {
+		for (CCNode* childNode : this->getChildrenExt()) {
+			if (typeinfo_cast<geode::Button>(childNode)) {
+				childNode->removeFromParent();
+				this->getChildByID("right-side-menu")->addChild(childNode);
+			}
+		}
+		this->getChildByID("right-side-menu")->updateLayout();
+	}
+
 	void setupButtons() {
 		auto loader = Loader::get();
 		auto bottomMenu = this->getChildByID("bottom-menu");

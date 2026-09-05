@@ -1,4 +1,6 @@
 # Overcharged Main Menu Changelog
+## v1.2.6
+- geode::Button
 ## v1.2.5
 - Emergency patch to avoid mishaps later on.
 ## v1.2.4
