@@ -95,7 +95,7 @@ class $modify(CrazyLayer, MenuLayer) {
 			if (typeinfo_cast<geode::Button*>(childNode)) {
 				childNode->removeFromParent();
 				this->getChildByID("right-side-menu")->addChild(childNode);
-			} else if (typeinfo_cast<CCMenu*>(childNode)) {
+			} else if (childNode->getID() != "right-side-menu" && childNode->getID() != "bottom-menu" && typeinfo_cast<CCMenu*>(childNode)) {
 				for (CCNode* grandChildNode : childNode->getChildrenExt()) {
 					grandChildNode->removeFromParent();
 					this->getChildByID("right-side-menu")->addChild(grandChildNode);
