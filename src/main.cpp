@@ -92,9 +92,14 @@ class $modify(CrazyLayer, MenuLayer) {
 
 	void noOneDeservesToBeSpecial() {
 		for (CCNode* childNode : this->getChildrenExt()) {
-			if (typeinfo_cast<geode::Button>(childNode)) {
+			if (typeinfo_cast<geode::Button*>(childNode)) {
 				childNode->removeFromParent();
 				this->getChildByID("right-side-menu")->addChild(childNode);
+			} else if (typeinfo_cast<CCMenu*>(childNode)) {
+				for (CCNode* grandChildNode : childNode->getChildrenExt()) {
+					grandChildNode->removeFromParent();
+					this->getChildByID("right-side-menu")->addChild(grandChildNode);
+				}
 			}
 		}
 		this->getChildByID("right-side-menu")->updateLayout();
@@ -208,6 +213,8 @@ class $modify(CrazyLayer, MenuLayer) {
 		RD_ADD_CREATOR_BUTTON("arcticwoof.rated_layouts", "arcticwoof.rated_layouts/rated-layouts-button", Variables::RatedLayoutsSelector, "RD_ratedlayouts.png"_spr);
 		RD_ADD_CREATOR_BUTTON("techstudent10.gdguesser", "techstudent10.gdguesser/start-btn", menu_selector(CrazyLayer::onBootlegGDGuesser), "RD_gdguesser.png"_spr);
 		RD_ADD_CREATOR_BUTTON("dogotrigger.level_progression", "dogotrigger.level_progression/difficulty-progression-button", Variables::DifficultyProgressionSelector, "RD_diffprogression.png"_spr);
+
+		Loader::get()->queueInMainThread([this](){ CrazyLayer::noOneDeservesToBeSpecial(); });
 
 		// devtools mobile button has been implemented, no need for this --raydeeux
 		// #ifdef GEODE_IS_MOBILE
