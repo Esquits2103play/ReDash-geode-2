@@ -92,13 +92,22 @@ class $modify(CrazyLayer, MenuLayer) {
 
 	void noOneDeservesToBeSpecial() {
 		for (CCNode* childNode : this->getChildrenExt()) {
+			const std::string& nodeID = childNode->getID();
+			if (nodeID == "right-side-menu" || nodeID == "bottom-menu" || nodeID == "top-right-menu" || nodeID == "main-menu" || nodeID == "main-menu-bg" || nodeID == "side-menu" || nodeID == "main-title" || nodeID == "social-media-menu" || nodeID == "more-games-menu" || nodeID == "player-username" || nodeID == "close-menu" || nodeID == "profile-menu") continue;
+			if (geode::utils::string::startsWith(nodeID, Mod::get()->getID())) continue;
+			if (geode::utils::string::endsWith(nodeID, "-navigation-menu")) continue;
+			if (!childNode->isVisible()) continue;
 			if (typeinfo_cast<geode::Button*>(childNode)) {
+				log::info("geode::Button");
+				geode::Ref<CCNode> foo = geode::Ref(childNode);
 				childNode->removeFromParent();
-				this->getChildByID("right-side-menu")->addChild(childNode);
-			} else if (childNode->getID() != "right-side-menu" && childNode->getID() != "bottom-menu" && typeinfo_cast<CCMenu*>(childNode)) {
+				this->getChildByID("right-side-menu")->addChild(foo);
+			} else if (typeinfo_cast<CCMenu*>(childNode) && childNode->getChildrenCount() > 0) {
 				for (CCNode* grandChildNode : childNode->getChildrenExt()) {
+					log::info("grandChildNode");
+					geode::Ref<CCNode> foo = geode::Ref(grandChildNode);
 					grandChildNode->removeFromParent();
-					this->getChildByID("right-side-menu")->addChild(grandChildNode);
+					this->getChildByID("right-side-menu")->addChild(foo);
 				}
 			}
 		}
