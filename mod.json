@@ -18,12 +18,16 @@
 	"links": {
 		"source": "https://github.com/Weebifying/ReDash-geode"
 	},
-	"dependencies": {
-    "geode.node-ids": ">=v1.25.1",
-    
-    "raydeeux.pages_api": ">=v1.4.17",
-    "prevter.imageplus": ">=v1.2.3"
-},
+		"dependencies": {
+		"geode.node-ids": ">=v1.25.1",
+		"raydeeux.pages_api": {
+			"version": ">=v1.4.17",
+			"required": true
+		},
+		"prevter.imageplus": ">=v1.2.3"
+	},
+	
+	
 	
 	"resources": {
 		"spritesheets": {
