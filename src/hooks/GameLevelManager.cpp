@@ -44,7 +44,7 @@ class $modify(MyGLM, GameLevelManager) {
 	}
 
 /*
-	void onGetGJChallengesCompleted(gd::string response, gd::string tag) {
+	void onGetGJChallengesCompleted(std::string response, std::string tag) {
 		GameLevelManager::onGetGJChallengesCompleted(response, tag);
 
 		Variables::didGetGJChallenge = true;
@@ -64,7 +64,7 @@ class $modify(MyGLM, GameLevelManager) {
 		Variables::didGetGJChallenge = false;	
 	}
 
-	void onGetLeaderboardScoresCompleted(gd::string response, gd::string tag) {
+	void onGetLeaderboardScoresCompleted(std::string response, std::string tag) {
 		GameLevelManager::onGetLeaderboardScoresCompleted(response, tag);
 
 		if (tag == "leaderboard_global") {
@@ -118,7 +118,7 @@ class $modify(MyGLM, GameLevelManager) {
 	// /* 0x174 0x4 int */ int	m_eventID;
 	// /* 0x178 0x4 int */ int	m_activeEventID;
 
-	void processOnDownloadLevelCompleted(gd::string response, gd::string tag, bool p2) {
+	void processOnDownloadLevelCompleted(std::string response, std::string tag, bool p2) {
 		GameLevelManager::processOnDownloadLevelCompleted(response, tag, p2);
 
 		if (response != "-1") {
@@ -140,7 +140,7 @@ class $modify(MyGLM, GameLevelManager) {
 		}
 	}
 
-	void onGetGJDailyLevelStateCompleted(gd::string response, gd::string tag) {
+	void onGetGJDailyLevelStateCompleted(std::string response, std::string tag) {
 		GameLevelManager::onGetGJDailyLevelStateCompleted(response, tag);
 
 		// log::warn("onGetGJDailyLevelStateCompleted: '{}', '{}'", response, tag);

@@ -342,7 +342,7 @@ void RDTimelyNode::setupLevelMenu(GJGameLevel* level) {
 		if (result.isErr()) this->downloadThumbnailFail();
 		else this->downloadThumbnailFinishedModern();
 	});
-	m_lazySprite->loadFromUrl(fmt::format("https://levelthumbs.prevter.me/thumbnail/{}/small", level->m_levelID.value()));
+	m_lazySprite->loadFromUrl(fmt::format("https://levelthumbnails.com/thumbnail/{}/small", level->m_levelID.value()));
 }
 
 void RDTimelyNode::downloadThumbnailFinishedModern() {

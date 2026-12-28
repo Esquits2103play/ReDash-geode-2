@@ -1,4 +1,6 @@
 # Overcharged Main Menu Changelog
+## v1.2.7
+- 2.2091 as a game update was a net negative. 
 ## v1.2.6
 - geode::Button
 ## v1.2.5

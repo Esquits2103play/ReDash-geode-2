@@ -23,7 +23,7 @@
 #include <fmt/core.h>
 #include <Macros.hpp>
 
-#include <raydeeux.pages_api/include/PageMenu.h>
+#include <raydeeux.pages_api/PageMenu.h>
 
 std::string getPathString(int n) {
 	switch (n) {
