@@ -395,6 +395,14 @@ class $modify(CrazyLayer, MenuLayer) {
 		rightMenu->getChildByID("daily-chest-button")->setZOrder(4);
 		static_cast<PageMenu*>(rightMenu)->setPaged(8, PageOrientation::HORIZONTAL, CCDirector::get()->getWinSize().width * (285.f / 512.f), -3);
 
+		CCSprite* newsSprite = CCSprite::createWithSpriteFrameName("GJ_newsBtn_001.png");
+		newsSprite->setScale(.6f);
+
+		CCMenuItemSpriteExtra* newsButtonFuck22091 = CCMenuItemSpriteExtra::create(newsSprite, this, menu_selector(MenuLayer::onNews));
+		newsButtonFuck22091->setZOrder(3);
+		rightMenu->addChild(newsButtonFuck22091);
+		rightMenu->updateLayout();
+
 		auto playerUsername = this->getChildByID("player-username");
 		playerUsername->setScale(playerUsername->getScale() - 0.1f);
 		playerUsername->setPositionX(bottomMenu->getPositionX());
@@ -569,23 +577,11 @@ class $modify(CrazyLayer, MenuLayer) {
 		);
 		m_fields->m_timeliesMenu = dailiesMenu;
 
-		// if (Mod::get()->getSettingValue<bool>("preview-2.21")) {
-			dailiesMenu->addChild(RDMainButton::create({ 25.f , 0.f }, { 230.f , 152.7f }, "main-levels-button", 600/(230*4.f)));
-			dailiesMenu->addChild(RDDailyNode::create({ 230.f , 152.7f }, "daily-node", 600/(230*4.f)));
-			dailiesMenu->addChild(RDWeeklyNode::create({ 230.f , 152.7f }, "weekly-node", 600/(230*4.f)));
-			dailiesMenu->addChild(RDEventNode::create({ 230.f , 152.7f }, "event-node", 600/(230*4.f)));
-			mainMenu->setPositionY(mainMenu->getPositionY() + 12.5f);
-		// } else {
-			// if (Mod::get()->getSettingValue<bool>("main-levels-leftmost")) {
-			// 	dailiesMenu->addChild(RDMainButton::create({ 25.f , 0.f }, { 150.f , 135.f }, "main-levels-button", 1.f));
-			// 	dailiesMenu->addChild(RDTimelyNode::create(0, { 230.f , 135.f }, "daily-node", 1.f));
-			// } else {
-			// 	dailiesMenu->addChild(RDTimelyNode::create(0, { 230.f , 135.f }, "daily-node", 1.f));
-			// 	dailiesMenu->addChild(RDMainButton::create({ 265.f , 0.f }, { 150.f , 135.f }, "main-levels-button", 1.f));
-			// }
-			// dailiesMenu->addChild(RDTimelyNode::create(1, { 230.f , 135.f }, "weekly-node", 1.f));
-		// }
-
+		dailiesMenu->addChild(RDMainButton::create({ 25.f , 0.f }, { 230.f , 152.7f }, "main-levels-button", 600/(230*4.f)));
+		dailiesMenu->addChild(RDDailyNode::create({ 230.f , 152.7f }, "daily-node", 600/(230*4.f)));
+		dailiesMenu->addChild(RDWeeklyNode::create({ 230.f , 152.7f }, "weekly-node", 600/(230*4.f)));
+		dailiesMenu->addChild(RDEventNode::create({ 230.f , 152.7f }, "event-node", 600/(230*4.f)));
+		mainMenu->setPositionY(mainMenu->getPositionY() + 12.5f);
 
 		dailiesMenu->updateLayout();
 		menu->addChild(dailiesMenu);
