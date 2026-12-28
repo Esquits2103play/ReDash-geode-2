@@ -745,6 +745,7 @@ class $modify(CrazyLayer, MenuLayer) {
 
 		bottomMenu->setScale(0.975);
 		bottomMenu->setContentHeight(bottomMenu->getContentHeight() - 90.f);
+		bottomMenu->setContentWidth(35.f);
 		rightMenu->setScale(0.95);
 
 		bottomMenu->updateLayout();
