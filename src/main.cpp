@@ -679,7 +679,7 @@ class $modify(CrazyLayer, MenuLayer) {
 
 		auto topMenu = CCMenu::create();
 		topMenu->setID("top-menu"_spr);
-		topMenu->setAnchorPoint({ 1.f, 0.5f});
+		topMenu->setAnchorPoint({ 1.f, 0.5f });
 		topMenu->setContentSize({ 100.f, 48.25f });
 		topMenu->setPosition({ winSize.width - 79.f, winSize.height - 20.f });
 		auto topX = winSize.width - 79.f;
@@ -729,7 +729,6 @@ class $modify(CrazyLayer, MenuLayer) {
 		hideBtnMenu->setID("hide-button-menu"_spr);
 		hideBtnMenu->setAnchorPoint({ 1.f, 0.5f });
 		hideBtnMenu->setContentSize({ 48.25f, 48.25f });
-		hideBtnMenu->setPosition({ winSize.width - 128.f, 0.f });
 		hideBtnMenu->setScale(0.75f);
 		this->addChild(hideBtnMenu, 100);
 
@@ -741,6 +740,8 @@ class $modify(CrazyLayer, MenuLayer) {
 		hideBtnMenu->addChild(hideToggler);
 
 		menuButUnder->setPositionX(mainMenu->boundingBox().getMaxX() - hideBtnMenu->getContentWidth() - 10.f);
+		hideBtnMenu->setPositionX(mainMenu->boundingBox().getMaxX() - hideBtnMenu->getContentWidth() - 10.f);
+		hideBtnMenu->setPositionY(0.f);
 
 		bottomMenu->setScale(0.975);
 		bottomMenu->setContentHeight(bottomMenu->getContentHeight() - 90.f);
