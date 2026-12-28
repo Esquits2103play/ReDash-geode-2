@@ -120,15 +120,6 @@ class $modify(CrazyLayer, MenuLayer) {
 		auto bottomMenu = this->getChildByID("bottom-menu");
 		auto rightMenu = this->getChildByID("right-side-menu");
 
-		// texture loader has moved its button to the graphics settings, no need for this --raydeeux
-		// if (loader->isModLoaded("geode.texture-loader") && loader->isModLoaded("undefined0.gdtweaks")) {
-		// 	if (loader->getLoadedMod("undefined0.gdtweaks")->getSettingValue<bool>("replace-more-games-w-texture")) {
-		// 		if (auto button = this->getChildByIDRecursive("geode.texture-loader/texture-loader-button")) {
-		// 			rightMenu->addChild(button);
-		// 		}
-		// 	}
-		// }
-
 		// woke up. felt like doing some evil geode::Ref stuff for the giggles. Might delete later. --raydeeux
 		if (Mod::get()->getSettingValue<bool>("texture-loader-button") && loader->isModLoaded("geode.texture-loader")) {
 			if (!Variables::PhantomTextureLoaderButton) {
@@ -398,11 +389,11 @@ class $modify(CrazyLayer, MenuLayer) {
 				->setAutoScale(true)
 				->setCrossAxisOverflow(false)
 		);
-		rightMenu->setContentWidth(425.f);
+		rightMenu->setContentWidth(285.f);
 		rightMenu->setContentHeight(60.f);
 		rightMenu->updateLayout();
 		rightMenu->getChildByID("daily-chest-button")->setZOrder(4);
-		static_cast<PageMenu*>(rightMenu)->setPaged(8, PageOrientation::HORIZONTAL, 270, -3);
+		static_cast<PageMenu*>(rightMenu)->setPaged(8, PageOrientation::HORIZONTAL, CCDirector::get()->getWinSize().width * (285.f / 512.f), -3);
 
 		auto playerUsername = this->getChildByID("player-username");
 		playerUsername->setScale(playerUsername->getScale() - 0.1f);
@@ -636,7 +627,7 @@ class $modify(CrazyLayer, MenuLayer) {
 		auto statsSettings = static_pointer_cast<StatsSettingV3>(mod->getSetting("stats-nodes-selection"));
 		for (auto& stat : statsSettings->getStats()) {
 			auto id = stat.asString().unwrapOr("");
-			if (statNodes.find(id) != statNodes.end()) {
+			if (statNodes.contains(id)) {
 				auto& [desc, sprite] = statNodes[id];
 				statsMenu->addChild(RDStatsNode::create(sprite, desc, id));
 			}
@@ -646,11 +637,11 @@ class $modify(CrazyLayer, MenuLayer) {
 		menu->addChild(statsMenu);
 
 		auto menuButUnder = CCMenu::create();
+		auto bottomX = winSize.width - 124.f;
 		menuButUnder->setID("bottom-menu"_spr);
 		menuButUnder->setAnchorPoint({ 1.f, 0.5f });
 		menuButUnder->setContentSize({ 115.f, 48.25f });
-		menuButUnder->setPosition({ winSize.width - 124.f, 25.f });
-		auto bottomX = winSize.width - 124.f;
+		menuButUnder->setPosition({ bottomX, 25.f });
 		menuButUnder->setScale(0.75f);
 		menuButUnder->setLayout(
 			RowLayout::create()
@@ -668,9 +659,10 @@ class $modify(CrazyLayer, MenuLayer) {
 			auto creatorBtn = CCMenuItemSpriteExtra::create(creatorSpr, this, menu_selector(MenuLayer::onCreator));
 			creatorBtn->setID("creator-layer-button");
 			menuButUnder->addChild(creatorBtn);
-			bottomX -= creatorBtn->getScaledContentWidth()*menuButUnder->getScale();
-			static_cast<PageMenu*>(rightMenu)->setPaged(5, PageOrientation::HORIZONTAL, 210, -73);
+			static_cast<PageMenu*>(rightMenu)->setPaged(5, PageOrientation::HORIZONTAL, (CCDirector::get()->getWinSize().width * (285.f / 512.f)), -15);
 			rightMenu->setPositionX(rightMenu->getPositionX() - 5);
+			rightMenu->setContentWidth(285.f);
+			rightMenu->updateLayout();
 		}
 		auto treasureSpr = CCSprite::createWithSpriteFrameName(gm->getUGV("5") ? "secretDoorBtn_open_001.png" : "secretDoorBtn_closed_001.png");
 		treasureSpr->setScale(1.25f * ((gm->getUGV("5") && addCreatorButton) ? 200.f / 230.f : 1.f));
@@ -679,11 +671,9 @@ class $modify(CrazyLayer, MenuLayer) {
 		treasureBtn->setTag(20260814);
 		treasureBtn->setUserFlag("please-set-from-redash"_spr, true);
 		menuButUnder->addChild(treasureBtn);
-		bottomX -= treasureBtn->getScaledContentWidth()*menuButUnder->getScale();
 
 		menuButUnder->updateLayout();
-		rightMenu->setContentWidth((bottomX - rightMenu->getPositionX() + rightMenu->getScaledContentWidth()/2) / rightMenu->getScale());
-		rightMenu->setPositionX(bottomX - rightMenu->getScaledContentWidth()/2);
+		rightMenu->setPositionX(mainMenu->getPositionX() - (mainMenu->getScaledContentWidth() / 2.5f) + (rightMenu->getScaledContentWidth() / 2.f));
 
 		menu->addChild(menuButUnder);
 
@@ -751,22 +741,9 @@ class $modify(CrazyLayer, MenuLayer) {
 		hideToggler->setPosition({ hideBtnMenu->getContentWidth() / 2.f, hideBtnMenu->getContentHeight() / 2.f });
 		hideBtnMenu->addChild(hideToggler);
 
-		// if (auto pagesMod = loader->getLoadedMod("alphalaneous.vanilla_pages")) {
-			// if (pagesMod->getSettingValue<bool>("menulayer-bottom-menu")) {
-				bottomMenu->setScale(0.975);
-				bottomMenu->setContentHeight(bottomMenu->getContentHeight() - 90.f);
-				// bottomMenu->setUserObject("orientation", CCInteger::create(0)); // VERTICAL
-				// bottomMenu->setUserObject("element-count", CCInteger::create(5));
-			// }
-
-			// if (pagesMod->getSettingValue<bool>("menulayer-right-menu")) {
-				// rightMenu->setLayout(static_cast<RowLayout*>(rightMenu->getLayout())->setAutoScale(false)->setAxisAlignment(AxisAlignment::Center));
-				rightMenu->setScale(0.95);
-				rightMenu->setContentWidth(rightMenu->getContentWidth() - 75.f);
-				// rightMenu->setUserObject("orientation", CCInteger::create(1)); // HORIZONTAL
-				// rightMenu->setUserObject("element-count", CCInteger::create((int)((rightMenu->getContentWidth() + 75.f) / 60.f)));
-			// }
-		// }
+		bottomMenu->setScale(0.975);
+		bottomMenu->setContentHeight(bottomMenu->getContentHeight() - 90.f);
+		rightMenu->setScale(0.95);
 
 		bottomMenu->updateLayout();
 		rightMenu->updateLayout();
