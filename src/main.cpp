@@ -22,6 +22,7 @@
 
 #include <fmt/core.h>
 #include <Macros.hpp>
+#include <utility>
 
 #include <raydeeux.pages_api/PageMenu.h>
 
@@ -54,15 +55,15 @@ public:
 	std::string m_titleSpr;
 	std::vector<std::string> m_description;
 	std::string m_iconSpr;
-	float m_iconScale;
-	SEL_MenuHandler m_selector;
+	float m_iconScale{};
+	SEL_MenuHandler m_selector{};
 
-	RDButtonData() {}
+	RDButtonData() = default;
 
-	RDButtonData(std::string titleSpr, std::initializer_list<std::string> description, std::string iconSpr, float iconScale, SEL_MenuHandler selector) {
-		m_titleSpr = titleSpr;
+	RDButtonData(std::string titleSpr, const std::initializer_list<std::string> description, std::string iconSpr, float iconScale, SEL_MenuHandler selector) {
+		m_titleSpr = std::move(titleSpr);
 		m_description = description;
-		m_iconSpr = iconSpr;
+		m_iconSpr = std::move(iconSpr);
 		m_iconScale = iconScale;
 		m_selector = selector;
 	}
@@ -93,7 +94,7 @@ class $modify(CrazyLayer, MenuLayer) {
 	void noOneDeservesToBeSpecial() {
 		for (CCNode* childNode : this->getChildrenExt()) {
 			const std::string& nodeID = childNode->getID();
-			if (nodeID == "right-side-menu" || nodeID == "bottom-menu" || nodeID == "top-right-menu" || nodeID == "main-menu" || nodeID == "main-menu-bg" || nodeID == "side-menu" || nodeID == "main-title" || nodeID == "social-media-menu" || nodeID == "more-games-menu" || nodeID == "player-username" || nodeID == "close-menu" || nodeID == "profile-menu") continue;
+			if (nodeID == "right-side-menu" || nodeID == "bottom-menu" || nodeID == "top-right-menu" || nodeID == "main-menu" || nodeID == "main-menu-bg" || nodeID == "side-menu" || nodeID == "main-title" || nodeID == "social-media-menu" || nodeID == "news-menu" || nodeID == "player-username" || nodeID == "close-menu" || nodeID == "profile-menu") continue;
 			if (geode::utils::string::startsWith(nodeID, Mod::get()->getID())) continue;
 			if (geode::utils::string::endsWith(nodeID, "-navigation-menu")) continue;
 			if (!childNode->isVisible()) continue;
@@ -317,7 +318,7 @@ class $modify(CrazyLayer, MenuLayer) {
 			RD_SETVISIBLE_SAFE(this, "minecraft-splash", false);
 		}
 
-		RD_SETVISIBLE_SAFE(this, "more-games-menu", false);
+		RD_SETVISIBLE_SAFE(this, "news-menu", false);
 		RD_SETVISIBLE_SAFE(this, "social-media-menu", false);
 		RD_SETVISIBLE_SAFE(this, "main-menu", false);
 
